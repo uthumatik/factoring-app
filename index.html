@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturing — Générateur de Factures Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>📄 Facturing</h1>
+        <p class="subtitle">Créez vos factures professionnelles en quelques clics</p>
+    </header>
+
+    <main>
+        <!-- ===== FORMULAIRE ===== -->
+        <section class="form-section">
+            <div class="form-grid">
+
+                <!-- Infos Entreprise -->
+                <fieldset class="card">
+                    <legend>🏢 Votre entreprise</legend>
+
+                    <div class="logo-upload">
+                        <label for="logo" class="logo-label" id="logoLabel">
+                            <span class="logo-placeholder" id="logoPlaceholder">+ Ajouter votre logo</span>
+                            <img id="logoPreview" class="logo-preview hidden" alt="Logo">
+                        </label>
+                        <input type="file" id="logo" accept="image/*" hidden>
+                        <button type="button" id="removeLogo" class="btn-small hidden">Supprimer le logo</button>
+                    </div>
+
+                    <label>Nom de l'entreprise *
+                        <input type="text" id="companyName" placeholder="Ex : Dupont Consulting" required>
+                    </label>
+                    <label>SIRET / N° identification
+                        <input type="text" id="companySiret" placeholder="Ex : 123 456 789 00012">
+                    </label>
+                    <label>N° TVA intracommunautaire
+                        <input type="text" id="companyTva" placeholder="Ex : FR 12 345678901">
+                    </label>
+                    <label>Adresse *
+                        <input type="text" id="companyAddress" placeholder="12 rue de la Paix" required>
+                    </label>
+                    <div class="row">
+                        <label>Code postal *
+                            <input type="text" id="companyZip" placeholder="75001" required>
+                        </label>
+                        <label>Ville *
+                            <input type="text" id="companyCity" placeholder="Paris" required>
+                        </label>
+                    </div>
+                    <label>Téléphone
+                        <input type="tel" id="companyPhone" placeholder="01 23 45 67 89">
+                    </label>
+                    <label>Email *
+                        <input type="email" id="companyEmail" placeholder="contact@dupont.fr" required>
+                    </label>
+                </fieldset>
+
+                <!-- Infos Client -->
+                <fieldset class="card">
+                    <legend>👤 Client</legend>
+                    <label>Nom / Raison sociale *
+                        <input type="text" id="clientName" placeholder="Ex : SARL Martin" required>
+                    </label>
+                    <label>SIRET client
+                        <input type="text" id="clientSiret" placeholder="Ex : 987 654 321 00034">
+                    </label>
+                    <label>Adresse *
+                        <input type="text" id="clientAddress" placeholder="5 avenue des Champs" required>
+                    </label>
+                    <div class="row">
+                        <label>Code postal *
+                            <input type="text" id="clientZip" placeholder="69001" required>
+                        </label>
+                        <label>Ville *
+                            <input type="text" id="clientCity" placeholder="Lyon" required>
+                        </label>
+                    </div>
+                    <label>Email
+                        <input type="email" id="clientEmail" placeholder="client@martin.fr">
+                    </label>
+                </fieldset>
+            </div>
+
+            <!-- Infos Facture -->
+            <fieldset class="card card-full">
+                <legend>📋 Détails de la facture</legend>
+                <div class="row">
+                    <label>N° de facture *
+                        <input type="text" id="invoiceNumber" placeholder="FAC-2026-001" required>
+                    </label>
+                    <label>Date d'émission *
+                        <input type="date" id="invoiceDate" required>
+                    </label>
+                    <label>Date d'échéance *
+                        <input type="date" id="invoiceDue" required>
+                    </label>
+                </div>
+                <div class="row">
+                    <label>Conditions de paiement
+                        <select id="paymentTerms">
+                            <option value="Paiement à réception">Paiement à réception</option>
+                            <option value="Paiement à 30 jours" selected>Paiement à 30 jours</option>
+                            <option value="Paiement à 45 jours">Paiement à 45 jours</option>
+                            <option value="Paiement à 60 jours">Paiement à 60 jours</option>
+                        </select>
+                    </label>
+                    <label>Taux de TVA (%)
+                        <input type="number" id="vatRate" value="20" min="0" max="100" step="0.1">
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Lignes de la facture -->
+            <fieldset class="card card-full">
+                <legend>🛒 Prestations / Produits</legend>
+                <div class="table-wrapper">
+                    <table id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th class="col-desc">Description</th>
+                                <th class="col-qty">Quantité</th>
+                                <th class="col-unit">Unité</th>
+                                <th class="col-price">Prix unitaire HT (€)</th>
+                                <th class="col-total">Total HT (€)</th>
+                                <th class="col-action"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsBody">
+                            <!-- Rows dynamically added -->
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" id="addRow" class="btn btn-secondary">+ Ajouter une ligne</button>
+            </fieldset>
+
+            <!-- Notes -->
+            <fieldset class="card card-full">
+                <legend>📝 Informations complémentaires</legend>
+                <label>Notes / Mentions légales
+                    <textarea id="notes" rows="3" placeholder="Ex : Pas d'escompte en cas de paiement anticipé. En cas de retard de paiement, indemnité forfaitaire de 40 €."></textarea>
+                </label>
+                <label>Coordonnées bancaires (RIB / IBAN)
+                    <input type="text" id="bankInfo" placeholder="Ex : IBAN FR76 1234 5678 9012 3456 7890 123">
+                </label>
+            </fieldset>
+
+            <div class="actions">
+                <button type="button" id="previewBtn" class="btn btn-primary">👁 Aperçu de la facture</button>
+                <button type="button" id="printBtn" class="btn btn-success">🖨 Imprimer / Enregistrer en PDF</button>
+                <button type="button" id="resetBtn" class="btn btn-secondary" title="Réinitialiser les infos entreprise">🔄 Réinitialiser</button>
+            </div>
+        </section>
+
+        <!-- ===== APERÇU ===== -->
+        <section id="previewSection" class="preview-section hidden">
+            <h2>Aperçu de la facture</h2>
+            <div id="invoicePreview" class="invoice-preview">
+                <!-- Generated dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Facturing &copy; 2026</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
